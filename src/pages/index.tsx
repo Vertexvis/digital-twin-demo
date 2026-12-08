@@ -14,8 +14,8 @@ import {
   applyAndShowBySuppliedIds,
   applyGroupsBySuppliedIds,
   clearAll,
+  ghostBySuppliedId,
   handleHit,
-  hideBySuppliedId,
 } from "../lib/scene-items";
 import {
   Asset,
@@ -110,8 +110,8 @@ export default function Home(): React.JSX.Element {
           group: { color: meta.tsData[ts].color, suppliedIds },
           viewer: viewer.ref.current,
         })
-      : hideBySuppliedId({
-          hide: ghosted,
+      : ghostBySuppliedId({
+          ghost: ghosted,
           suppliedIds,
           viewer: viewer.ref.current,
         }));

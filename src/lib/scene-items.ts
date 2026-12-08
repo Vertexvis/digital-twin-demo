@@ -28,6 +28,11 @@ interface HideSuppliedIdReq extends Req {
   readonly suppliedIds: string[];
 }
 
+interface GhostSuppliedIdReq extends Req {
+  readonly ghost: boolean;
+  readonly suppliedIds: string[];
+}
+
 interface HandleHitReq extends Req {
   readonly detail: TapEventDetails;
   readonly hit?: vertexvis.protobuf.stream.IHit;
@@ -96,6 +101,24 @@ export async function hideBySuppliedId({
     .execute();
 }
 
+export async function ghostBySuppliedId({
+  ghost,
+  suppliedIds,
+  viewer,
+}: GhostSuppliedIdReq): Promise<void> {
+  if (viewer == null) return;
+
+  const scene = await viewer.scene();
+  if (scene == null) return;
+
+  await scene
+    .items((op) => {
+      const w = op.where((q) => q.withSuppliedIds(suppliedIds));
+      return w.clearMaterialOverrides().setPhantom(ghost);
+    })
+    .execute();
+}
+
 export async function handleHit({
   detail,
   hit,
@@ -136,7 +159,7 @@ export async function clearAll({
     .items((op) => {
       const w = op.where((q) => q.all());
       return showAll
-        ? w.clearMaterialOverrides().show()
+        ? w.clearMaterialOverrides().show().setPhantom(false)
         : w.clearMaterialOverrides();
     })
     .execute();
