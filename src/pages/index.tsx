@@ -25,7 +25,6 @@ import {
   getTimeSeriesData,
   RawSensors,
   sensorsToItemSuppliedIds,
-  stSk,
   TimeSeriesData,
 } from "../lib/time-series";
 import { useViewer } from "../lib/viewer";
