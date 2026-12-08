@@ -14,8 +14,8 @@ import {
   applyAndShowBySuppliedIds,
   applyGroupsBySuppliedIds,
   clearAll,
+  ghostBySuppliedId,
   handleHit,
-  hideBySuppliedId,
 } from "../lib/scene-items";
 import {
   Asset,
@@ -25,12 +25,11 @@ import {
   getTimeSeriesData,
   RawSensors,
   sensorsToItemSuppliedIds,
-  stSk,
   TimeSeriesData,
 } from "../lib/time-series";
 import { useViewer } from "../lib/viewer";
 
-export default function Home(): JSX.Element {
+export default function Home(): React.JSX.Element {
   const keys = useKeyListener();
   const router = useRouter();
   const viewer = useViewer();
@@ -76,7 +75,7 @@ export default function Home(): JSX.Element {
     router.push(encodeCreds(credentials));
     reset();
 
-    setGhosted(credentials.streamKey === stSk);
+    setGhosted(credentials.streamKey === DefaultCredentials.streamKey);
     const sk = credentials.streamKey;
     const m = sensorsToItemSuppliedIds(sk);
     setSensorMapping(m);
@@ -111,8 +110,8 @@ export default function Home(): JSX.Element {
           group: { color: meta.tsData[ts].color, suppliedIds },
           viewer: viewer.ref.current,
         })
-      : hideBySuppliedId({
-          hide: ghosted,
+      : ghostBySuppliedId({
+          ghost: ghosted,
           suppliedIds,
           viewer: viewer.ref.current,
         }));
@@ -174,8 +173,9 @@ export default function Home(): JSX.Element {
               setMetadata(toMetadata({ hit }));
               return handleHit({ detail, hit, viewer: viewer.ref.current });
             }}
-            experimentalGhostingOpacity={ghosted ? 70 : undefined}
-
+            phantom={{
+              opacity: 0.7,
+            }}
             viewer={viewer.ref}
           />
         )

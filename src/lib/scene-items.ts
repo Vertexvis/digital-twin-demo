@@ -1,5 +1,5 @@
-import { vertexvis } from '@vertexvis/frame-streaming-protos';
-import { ColorMaterial, Components, TapEventDetails } from '@vertexvis/viewer';
+import { vertexvis } from "@vertexvis/frame-streaming-protos";
+import { ColorMaterial, Components, TapEventDetails } from "@vertexvis/viewer";
 
 export interface Req {
   readonly viewer: Components.VertexViewer | null;
@@ -23,8 +23,8 @@ interface ApplyAndShowBySuppliedIdsReq extends Req {
   readonly group: ColorGroup;
 }
 
-interface HideSuppliedIdReq extends Req {
-  readonly hide: boolean;
+interface GhostSuppliedIdReq extends Req {
+  readonly ghost: boolean;
   readonly suppliedIds: string[];
 }
 
@@ -67,20 +67,21 @@ export async function applyAndShowBySuppliedIds({
 
   await scene
     .items((op) => [
-      ...(all ? [op.where((q) => q.all()).hide()] : []),
+      ...(all ? [op.where((q) => q.all()).setPhantom(true)] : []),
       op
         .where((q) => q.withSuppliedIds(suppliedIds))
         .materialOverride(ColorMaterial.fromHex(color))
-        .show(),
+        .show()
+        .setPhantom(false),
     ])
     .execute();
 }
 
-export async function hideBySuppliedId({
-  hide,
+export async function ghostBySuppliedId({
+  ghost,
   suppliedIds,
   viewer,
-}: HideSuppliedIdReq): Promise<void> {
+}: GhostSuppliedIdReq): Promise<void> {
   if (viewer == null) return;
 
   const scene = await viewer.scene();
@@ -89,9 +90,7 @@ export async function hideBySuppliedId({
   await scene
     .items((op) => {
       const w = op.where((q) => q.withSuppliedIds(suppliedIds));
-      return hide
-        ? w.clearMaterialOverrides().hide()
-        : w.clearMaterialOverrides();
+      return w.clearMaterialOverrides().setPhantom(ghost);
     })
     .execute();
 }
@@ -136,7 +135,7 @@ export async function clearAll({
     .items((op) => {
       const w = op.where((q) => q.all());
       return showAll
-        ? w.clearMaterialOverrides().show()
+        ? w.clearMaterialOverrides().show().setPhantom(false)
         : w.clearMaterialOverrides();
     })
     .execute();

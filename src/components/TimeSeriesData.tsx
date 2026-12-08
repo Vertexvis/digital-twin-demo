@@ -26,7 +26,7 @@ export function TimeSeriesDataGrid({
   onSelect,
   sensor,
   timestamp,
-}: Props): JSX.Element {
+}: Props): React.JSX.Element {
   return (
     <Box display="flex" flexGrow={1}>
       <DataGrid

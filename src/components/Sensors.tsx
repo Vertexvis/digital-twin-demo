@@ -8,6 +8,7 @@ import TableRow from "@mui/material/TableRow";
 
 import { formatValue, SensorMeta } from "../lib/time-series";
 import { NoData } from "./NoData";
+import React from "react";
 
 export interface SensorProps {
   readonly list: SensorMeta[];
@@ -25,7 +26,7 @@ export function Sensors({
   selected,
   selectedTs,
   shown,
-}: SensorProps): JSX.Element {
+}: SensorProps): React.JSX.Element {
   return list.length > 0 ? (
     <Box mb={2}>
       <TableContainer>

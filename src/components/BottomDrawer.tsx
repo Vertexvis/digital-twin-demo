@@ -33,7 +33,7 @@ export function BottomDrawer({
   onSelect,
   sensor,
   timestamp,
-}: Props): JSX.Element {
+}: Props): React.JSX.Element {
   const open = Boolean(content);
 
   return (
