@@ -9,6 +9,7 @@ import Typography from "@mui/material/Typography";
 import theme from "../lib/theme";
 import { FaultCode } from "../lib/time-series";
 import { NoData } from "./NoData";
+import React from "react";
 
 export interface FaultProps {
   readonly faults: FaultCode[];
@@ -20,7 +21,7 @@ export function Faults({
   faults,
   onSelect,
   selected,
-}: FaultProps): JSX.Element {
+}: FaultProps): React.JSX.Element {
   return faults.length > 0 ? (
     <List>
       {faults.map((f) => {

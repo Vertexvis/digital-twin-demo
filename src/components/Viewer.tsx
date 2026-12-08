@@ -30,7 +30,7 @@ function UnwrappedViewer({
   credentials,
   viewer,
   ...props
-}: ViewerProps): JSX.Element {
+}: ViewerProps): React.JSX.Element {
   return (
     <VertexViewer
       clientId={credentials.clientId}

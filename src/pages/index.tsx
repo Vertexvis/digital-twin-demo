@@ -30,7 +30,7 @@ import {
 } from "../lib/time-series";
 import { useViewer } from "../lib/viewer";
 
-export default function Home(): JSX.Element {
+export default function Home(): React.JSX.Element {
   const keys = useKeyListener();
   const router = useRouter();
   const viewer = useViewer();
@@ -174,8 +174,9 @@ export default function Home(): JSX.Element {
               setMetadata(toMetadata({ hit }));
               return handleHit({ detail, hit, viewer: viewer.ref.current });
             }}
-            experimentalGhostingOpacity={ghosted ? 70 : undefined}
-
+            phantom={{
+              opacity: ghosted ? 70 : undefined,
+            }}
             viewer={viewer.ref}
           />
         )

@@ -1,12 +1,13 @@
 import { ResponsiveLine } from "@nivo/line";
 
 import { Sensor } from "../lib/time-series";
+import React from "react";
 
 interface Props {
   readonly sensor: Sensor;
 }
 
-export function TimeSeriesChart({ sensor }: Props): JSX.Element {
+export function TimeSeriesChart({ sensor }: Props): React.JSX.Element {
   const max = Math.max(...sensor.data.map((s) => s.avg));
 
   return (

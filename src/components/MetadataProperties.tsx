@@ -16,7 +16,7 @@ export interface Props {
   readonly metadata?: Metadata;
 }
 
-export function MetadataProperties({ metadata }: Props): JSX.Element {
+export function MetadataProperties({ metadata }: Props): React.JSX.Element {
   if (metadata == null) return <NoData />;
 
   const propKeys = Object.keys(metadata.properties);

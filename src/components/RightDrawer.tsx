@@ -28,7 +28,7 @@ export function RightDrawer({
   faults,
   metadata,
   sensors,
-}: Props): JSX.Element {
+}: Props): React.JSX.Element {
   return (
     <Drawer
       anchor="right"

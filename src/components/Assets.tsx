@@ -6,6 +6,7 @@ import ListItemText from "@mui/material/ListItemText";
 
 import { Asset } from "../lib/time-series";
 import { NoData } from "./NoData";
+import React from "react";
 
 export interface AssetProps {
   readonly assets: Asset[];
@@ -17,7 +18,7 @@ export function Assets({
   assets,
   onSelect,
   selected,
-}: AssetProps): JSX.Element {
+}: AssetProps): React.JSX.Element {
   return assets.length > 0 ? (
     <List>
       {assets.map((a) => {
@@ -38,6 +39,6 @@ export function Assets({
       })}
     </List>
   ) : (
-    <NoData />
+      <NoData />
   );
 }
