@@ -23,11 +23,6 @@ interface ApplyAndShowBySuppliedIdsReq extends Req {
   readonly group: ColorGroup;
 }
 
-interface HideSuppliedIdReq extends Req {
-  readonly hide: boolean;
-  readonly suppliedIds: string[];
-}
-
 interface GhostSuppliedIdReq extends Req {
   readonly ghost: boolean;
   readonly suppliedIds: string[];
@@ -72,32 +67,13 @@ export async function applyAndShowBySuppliedIds({
 
   await scene
     .items((op) => [
-      ...(all ? [op.where((q) => q.all()).hide()] : []),
+      ...(all ? [op.where((q) => q.all()).setPhantom(true)] : []),
       op
         .where((q) => q.withSuppliedIds(suppliedIds))
         .materialOverride(ColorMaterial.fromHex(color))
-        .show(),
+        .show()
+        .setPhantom(false),
     ])
-    .execute();
-}
-
-export async function hideBySuppliedId({
-  hide,
-  suppliedIds,
-  viewer,
-}: HideSuppliedIdReq): Promise<void> {
-  if (viewer == null) return;
-
-  const scene = await viewer.scene();
-  if (scene == null) return;
-
-  await scene
-    .items((op) => {
-      const w = op.where((q) => q.withSuppliedIds(suppliedIds));
-      return hide
-        ? w.clearMaterialOverrides().hide()
-        : w.clearMaterialOverrides();
-    })
     .execute();
 }
 
