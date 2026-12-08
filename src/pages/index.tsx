@@ -76,7 +76,7 @@ export default function Home(): React.JSX.Element {
     router.push(encodeCreds(credentials));
     reset();
 
-    setGhosted(credentials.streamKey === stSk);
+    setGhosted(credentials.streamKey === DefaultCredentials.streamKey);
     const sk = credentials.streamKey;
     const m = sensorsToItemSuppliedIds(sk);
     setSensorMapping(m);
