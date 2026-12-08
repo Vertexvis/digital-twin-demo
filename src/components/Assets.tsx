@@ -39,6 +39,6 @@ export function Assets({
       })}
     </List>
   ) : (
-      <NoData />
+    <NoData />
   );
 }
