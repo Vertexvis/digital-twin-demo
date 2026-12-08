@@ -175,7 +175,7 @@ export default function Home(): React.JSX.Element {
               return handleHit({ detail, hit, viewer: viewer.ref.current });
             }}
             phantom={{
-              opacity: ghosted ? 70 : undefined,
+              opacity: 0.7,
             }}
             viewer={viewer.ref}
           />
