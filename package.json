@@ -40,5 +40,8 @@
     "format": "prettier --write './**/*.+(js|jsx|ts|tsx|json|yml|yaml|md|mdx|html|css)'",
     "lint": "next lint",
     "start": "next start"
+  },
+  "resolutions": {
+    "postcss": "^8.5.23"
   }
 }
